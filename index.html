@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naijamart – Electronics & Laptops</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00c853;
+    --green-dark: #009624;
+    --green-glow: rgba(0,200,83,0.15);
+    --bg: #0a0f0a;
+    --surface: #111811;
+    --surface2: #182018;
+    --border: #1e2a1e;
+    --text: #e8f0e8;
+    --muted: #6b7f6b;
+    --chat-bg: #0d130d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* PAGE LAYOUT */
+  .site-header {
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,15,10,0.9);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .nav-links li { cursor: pointer; transition: color 0.2s; }
+  .nav-links li:hover { color: var(--text); }
+  .nav-links li.active { color: var(--green); }
+
+  .hero {
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(0,200,83,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-glow);
+    border: 1px solid rgba(0,200,83,0.3);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* PRODUCT GRID */
+  .products-section {
+    padding: 20px 40px 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    border-color: rgba(0,200,83,0.4);
+    transform: translateY(-3px);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+
+  .product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-info {
+    padding: 14px;
+  }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .product-desc {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--green);
+  }
+
+  .product-location {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CHAT BUBBLE */
+  .chat-bubble-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--green);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 24px rgba(0,200,83,0.4);
+    z-index: 1000;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .chat-bubble-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 32px rgba(0,200,83,0.55);
+  }
+
+  .chat-bubble-btn svg { width: 26px; height: 26px; fill: #000; }
+
+  .chat-pulse {
+    position: absolute;
+    top: -3px; right: -3px;
+    width: 14px; height: 14px;
+    background: #ff4444;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+  }
+
+  /* CHAT WINDOW */
+  .chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    width: 380px;
+    height: 560px;
+    background: var(--chat-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,200,83,0.1);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s;
+  }
+
+  .chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .chat-header {
+    padding: 16px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .agent-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .agent-status {
+    position: absolute;
+    bottom: 1px; right: 1px;
+    width: 10px; height: 10px;
+    background: #00e676;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+  }
+
+  .agent-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .agent-info p {
+    font-size: 0.72rem;
+    color: var(--green);
+  }
+
+  .close-chat {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .close-chat:hover { color: var(--text); }
+
+  /* MESSAGES */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .message {
+    max-width: 85%;
+    animation: msgIn 0.3s ease;
+  }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.bot { align-self: flex-start; }
+  .message.user { align-self: flex-end; }
+
+  .msg-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .bot .msg-bubble {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+
+  .user .msg-bubble {
+    background: var(--green);
+    color: #000;
+    font-weight: 500;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* PRODUCT CARDS IN CHAT */
+  .chat-product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .chat-product-card:hover { border-color: var(--green); }
+
+  .chat-product-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    background: var(--surface2);
+  }
+
+  .chat-product-card .cpc-info {
+    padding: 8px 10px;
+  }
+
+  .chat-product-card .cpc-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .chat-product-card .cpc-price {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  .chat-product-card .cpc-btn {
+    display: block;
+    width: 100%;
+    background: var(--green);
+    color: #000;
+    border: none;
+    padding: 7px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+
+  .chat-product-card .cpc-btn:hover { background: #00e676; }
+
+  /* TYPING INDICATOR */
+  .typing-indicator {
+    align-self: flex-start;
+    display: flex;
+    gap: 5px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+  }
+
+  .typing-dot {
+    width: 7px; height: 7px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: typing 1.2s infinite;
+  }
+
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* QUICK REPLIES */
+  .quick-replies {
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .quick-reply {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+
+  .quick-reply:hover {
+    border-color: var(--green);
+    background: var(--green-glow);
+    color: var(--green);
+  }
+
+  /* INPUT */
+  .chat-input-area {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--surface);
+  }
+
+  .chat-input {
+    flex: 1;
+    background: var(--chat-bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input::placeholder { color: var(--muted); }
+  .chat-input:focus { border-color: rgba(0,200,83,0.5); }
+
+  .send-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--green);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .send-btn:hover { background: #00e676; }
+  .send-btn:disabled { background: var(--border); cursor: not-allowed; }
+  .send-btn svg { width: 16px; height: 16px; fill: #000; }
+
+  .powered-by {
+    text-align: center;
+    font-size: 0.62rem;
+    color: var(--muted);
+    padding: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .powered-by span { color: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <div class="logo">Naija<span>mart</span></div>
+  <ul class="nav-links">
+    <li>Vehicles</li>
+    <li>Property</li>
+    <li class="active">Electronics</li>
+    <li>Fashion</li>
+    <li>Phones</li>
+  </ul>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Electronics & Laptops</div>
+  <h1>Find the best deals<br>on <em>tech</em> in Nigeria</h1>
+  <p>Browse verified listings from trusted sellers across Lagos, Abuja, and beyond. Got questions? Ask our AI sales agent below.</p>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="section-label">Featured Listings</div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- CHAT BUBBLE -->
+<button class="chat-bubble-btn" id="chatToggle" title="Chat with our AI Sales Agent">
+  <div class="chat-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="agent-avatar">
+      🤖
+      <div class="agent-status"></div>
+    </div>
+    <div class="agent-info">
+      <h3>Naija Sales Agent</h3>
+      <p>● Online – AI Powered</p>
+    </div>
+    <button class="close-chat" id="closeChat">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="quick-replies" id="quickReplies"></div>
+
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about any product..." />
+    <button class="send-btn" id="sendBtn">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="powered-by">Powered by <span>AI</span> · Naijamart.com</div>
+</div>
+
+<script>
+// ── CONFIG ───────────────────────────────────────────────────────
+const BACKEND_URL = "https://naijamart-agent.up.railway.app/";  // ← update to your live server URL when deployed
+
+// ── FORMAT PRICE ─────────────────────────────────────────────────
+function formatPrice(n) {
+  return '₦' + Number(n).toLocaleString('en-NG');
+}
+
+// ── PRODUCT DATA — loaded live from backend ───────────────────────
+let PRODUCTS = [];
+
+async function loadProducts() {
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/products`);
+    const data = await res.json();
+    PRODUCTS = data.products.map(p => ({ ...p, id: parseInt(p.product_id) }));
+    renderGrid();
+  } catch (err) {
+    console.error("Could not load products from backend:", err);
+    document.getElementById('productGrid').innerHTML =
+      '<p style="color:#5e7060;padding:40px;text-align:center;grid-column:1/-1">Make sure your backend is running.<br><small>python server.py</small></p>';
+  }
+}
+
+function renderGrid() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  PRODUCTS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="product-img">
+        <img src="${p.image}" alt="${p.name}" onerror="this.parentElement.innerHTML='📦'" loading="lazy"/>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${(p.description||'').slice(0,65)}...</div>
+        <div class="product-price">${formatPrice(p.price)}</div>
+        <div class="product-location">📍 ${p.location} · ${p.condition}</div>
+      </div>
+    `;
+    card.onclick = () => {
+      openChat();
+      setTimeout(() => sendMessage(`Tell me about the ${p.name}`), 400);
+    };
+    grid.appendChild(card);
+  });
+}
+
+loadProducts();
+
+// ── CHAT STATE ───────────────────────────────────────────────────
+let chatOpen = false;
+let isTyping = false;
+let conversationHistory = [];
+
+const chatWindow = document.getElementById('chatWindow');
+const chatToggle = document.getElementById('chatToggle');
+const closeChatBtn = document.getElementById('closeChat');
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+const quickReplies = document.getElementById('quickReplies');
+
+function openChat() {
+  chatOpen = true;
+  chatWindow.classList.add('open');
+  if (chatMessages.children.length === 0) {
+    showWelcome();
+  }
+}
+
+chatToggle.onclick = () => chatOpen ? closeWindow() : openChat();
+closeChatBtn.onclick = closeWindow;
+
+function closeWindow() {
+  chatOpen = false;
+  chatWindow.classList.remove('open');
+}
+
+// ── QUICK REPLIES ────────────────────────────────────────────────
+const INITIAL_QUICK_REPLIES = [
+  "Show me laptops under ₦500k",
+  "I need a UPS for my PC",
+  "Best gaming setup",
+  "Good cameras for content creation"
+];
+
+function setQuickReplies(replies) {
+  quickReplies.innerHTML = '';
+  replies.forEach(r => {
+    const btn = document.createElement('button');
+    btn.className = 'quick-reply';
+    btn.textContent = r;
+    btn.onclick = () => sendMessage(r);
+    quickReplies.appendChild(btn);
+  });
+}
+
+// ── MESSAGES ─────────────────────────────────────────────────────
+function addMessage(role, content, products = []) {
+  const wrapper = document.createElement('div');
+  wrapper.className = `message ${role}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  wrapper.appendChild(bubble);
+
+  if (products.length > 0) {
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'chat-product-card';
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" loading="lazy"/>
+        <div class="cpc-info">
+          <div class="cpc-name">${p.name}</div>
+          <div class="cpc-price">${formatPrice(p.price)} · ${p.condition}</div>
+          <div style="font-size:0.65rem;color:#5e7060;margin-top:2px">🏪 ${p.seller} · 📍 ${p.location}</div>
+        </div>
+        <button class="cpc-btn" onclick="window.open('${p.url}','_blank')">View Listing →</button>
+      `;
+      wrapper.appendChild(card);
+    });
+  }
+
+  chatMessages.appendChild(wrapper);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showTyping() {
+  const t = document.createElement('div');
+  t.className = 'typing-indicator';
+  t.id = 'typingIndicator';
+  t.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  chatMessages.appendChild(t);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function showWelcome() {
+  addMessage('bot', "👋 Hey! I\'m the <strong>Naijamart Sales Agent</strong>.\n\nI know all 100 products across our 13 verified sellers — from laptops to gaming rigs, UPS systems to OLED TVs. What are you looking for today?");
+  setQuickReplies(INITIAL_QUICK_REPLIES);
+}
+
+// ── SEND MESSAGE — calls your backend ────────────────────────────
+async function sendMessage(text) {
+  if (!text.trim() || isTyping) return;
+
+  quickReplies.innerHTML = '';
+  chatInput.value = '';
+  addMessage('user', text);
+  conversationHistory.push({ role: 'user', content: text });
+
+  isTyping = true;
+  sendBtn.disabled = true;
+  showTyping();
+
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        history: conversationHistory.slice(0, -1)  // exclude the message we just added
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+      hideTyping();
+      addMessage('bot', "Hmm, something went wrong. Please try again!");
+      isTyping = false;
+      sendBtn.disabled = false;
+      return;
+    }
+
+    hideTyping();
+    addMessage('bot', data.reply, data.products || []);
+    conversationHistory.push({ role: 'assistant', content: data.reply });
+    setQuickReplies(["Tell me more", "Show cheaper options", "Show premium options", "How do I buy this?"]);
+
+  } catch (err) {
+    hideTyping();
+    addMessage('bot', "Could not reach the server. Make sure the backend is running!");
+    console.error(err);
+  }
+
+  isTyping = false;
+  sendBtn.disabled = false;
+  chatInput.focus();
+}
+
+// ── INPUT HANDLERS ────────────────────────────────────────────────
+chatInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendMessage(chatInput.value);
+});
+sendBtn.onclick = () => sendMessage(chatInput.value);
+</script>
+</body>
+</html>
